@@ -1,0 +1,33 @@
+{
+  "name": "gsree",
+  "version": "1.0.0",
+  "description": "Generative Structural Risk Evolution Engine - AI-powered structural degradation prediction",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:setup": "node db/setup.js",
+    "db:seed": "node db/seed.js",
+    "ml:generate-data": "node engine/ml/generateDataset.js",
+    "ml:preprocess": "node engine/ml/preprocessKaggle.js",
+    "ml:train": "node engine/ml/trainModels.js",
+    "ml:setup": "npm run ml:preprocess && npm run ml:train"
+  },
+  "keywords": ["structural-engineering", "AI", "LSTM", "random-forest", "crack-prediction", "risk-analysis", "machine-learning"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "mysql2": "^3.14.0",
+    "pdfkit": "^0.15.2",
+    "uuid": "^11.1.0",
+    "@google/generative-ai": "^0.24.0",
+    "@tensorflow/tfjs": "^4.22.0",
+    "ml-random-forest": "^2.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

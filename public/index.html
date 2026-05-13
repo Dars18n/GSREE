@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GSREE - AI-powered Generative Structural Risk Evolution Engine that predicts crack growth, collapse probability, and generates reinforcement suggestions for buildings.">
+  <title>GSREE | Generative Structural Risk Evolution Engine</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <canvas id="particle-canvas"></canvas>
+  
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <i data-lucide="triangle-alert" class="brand-icon-svg"></i>
+      </div>
+      <div>
+        <span class="brand-title">GSREE</span>
+        <span class="brand-subtitle">Structural Risk Evolution Engine</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+      <a href="#analysis" class="nav-link" data-section="analysis">Analysis</a>
+      <a href="#results" class="nav-link" data-section="results">Results</a>
+      <a href="#history" class="nav-link" data-section="history">History</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Engine Ready</span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-lucide="cpu"></i>
+        <span>AI-Powered Structural Analysis</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Generative Structural</span>
+        <br>Risk Evolution Engine
+      </h1>
+      <p class="hero-description">
+        Predict how cracks and structural weaknesses evolve over time using 
+        <strong>LSTM Neural Networks</strong> and <strong>Random Forest</strong> ML models 
+        trained on earthquake building damage datasets. 
+        Get actionable reinforcement recommendations before it's too late.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-analyses">0</div>
+          <div class="stat-label">Analyses Run</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">50+</div>
+          <div class="stat-label">Year Predictions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Material Types</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12+</div>
+          <div class="stat-label">Reinforcement Methods</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#analysis" class="btn btn-primary" id="btn-start-analysis">
+          <i data-lucide="play"></i>
+          Start Analysis
+        </a>
+        <a href="#history" class="btn btn-secondary" id="btn-view-history">
+          <i data-lucide="clock"></i>
+          View History
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="hero-building-canvas" width="500" height="500"></canvas>
+    </div>
+  </section>
+
+  <!-- Analysis Input Section -->
+  <section id="analysis" class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i data-lucide="scan-line"></i>
+        Structural Analysis
+      </h2>
+      <p class="section-description">Enter building parameters to generate AI-powered structural risk predictions</p>
+    </div>
+
+    <form id="analysis-form" class="analysis-form">
+      <!-- Building Information -->
+      <div class="form-group-card">
+        <div class="form-group-header">
+          <i data-lucide="building-2"></i>
+          <h3>Building Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="building_name">Building Name <span class="required">*</span></label>
+            <input type="text" id="building_name" name="building_name" placeholder="e.g., Sunrise Apartments" required>
+          </div>
+          <div class="form-field">
+            <label for="building_type">Building Type</label>
+            <select id="building_type" name="building_type">
+              <option value="residential">🏠 Residential</option>
+              <option value="commercial">🏢 Commercial</option>
+              <option value="industrial">🏭 Industrial</option>
+              <option value="bridge">🌉 Bridge</option>
+              <option value="dam">🌊 Dam</option>
+              <option value="tower">🗼 Tower</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="age_years">Building Age (years)</label>
+            <input type="number" id="age_years" name="age_years" value="20" min="0" max="200">
+          </div>
+          <div class="form-field">
+            <label for="floors">Number of Floors</label>
+            <input type="number" id="floors" name="floors" value="5" min="1" max="200">
+          </div>
+          <div class="form-field">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Mumbai, India">
+          </div>
+          <div class="form-field">
+            <label for="material_type">Material Type</label>
+            <select id="material_type" name="material_type">
+              <option value="concrete">🧱 Reinforced Concrete</option>
+              <option value="steel">🔩 Structural Steel</option>
+              <option value="wood">🪵 Wood/Timber</option>
+              <option value="masonry">🏗️ Masonry</option>
+              <option value="composite">🔬 Composite</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load Data -->
+      <div class="form-group-card">
+        <div class="form-group-header">
+          <i data-lucide="weight"></i>
+          <h3>Load Data</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="dead_load">Dead Load (kN/m²)</label>
+            <input type="number" id="dead_load" name="dead_load" value="5.0" min="0" step="0.1">
+            <span class="field-hint">Self-weight of structure</span>
+          </div>
+          <div class="form-field">
+            <label for="live_load">Live Load (kN/m²)</label>
+            <input type="number" id="live_load" name="live_load" value="2.0" min="0" step="0.1">
+            <span class="field-hint">Occupancy & furniture</span>
+          </div>
+          <div class="form-field">
+            <label for="seismic_zone">Seismic Zone (IS 1893)</label>
+            <select id="seismic_zone" name="seismic_zone">
+              <option value="I">Zone I - Low</option>
+              <option value="II" selected>Zone II - Moderate</option>
+              <option value="III">Zone III - Moderate-High</option>
+              <option value="IV">Zone IV - High</option>
+              <option value="V">Zone V - Very High</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="wind_speed">Wind Speed (km/h)</label>
+            <input type="number" id="wind_speed" name="wind_speed" value="40" min="0" max="400">
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather Conditions -->
+      <div class="form-group-card">
+        <div class="form-group-header">
+          <i data-lucide="cloud-sun-rain"></i>
+          <h3>Weather & Environment</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="climate_zone">Climate Zone</label>
+            <select id="climate_zone" name="climate_zone">
+              <option value="tropical">🌴 Tropical</option>
+              <option value="arid">🏜️ Arid</option>
+              <option value="temperate" selected>🌤️ Temperate</option>
+              <option value="cold">❄️ Cold</option>
+              <option value="polar">🧊 Polar</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="avg_temperature">Avg Temperature (°C)</label>
+            <input type="number" id="avg_temperature" name="avg_temperature" value="28" min="-50" max="60">
+          </div>
+          <div class="form-field">
+            <label for="avg_humidity">Avg Humidity (%)</label>
+            <input type="number" id="avg_humidity" name="avg_humidity" value="65" min="0" max="100">
+          </div>
+          <div class="form-field">
+            <label for="annual_rainfall">Annual Rainfall (mm)</label>
+            <input type="number" id="annual_rainfall" name="annual_rainfall" value="1200" min="0" max="12000">
+          </div>
+          <div class="form-field">
+            <label for="freeze_thaw_cycles">Freeze-Thaw Cycles/Year</label>
+            <input type="number" id="freeze_thaw_cycles" name="freeze_thaw_cycles" value="0" min="0" max="365">
+          </div>
+          <div class="form-field">
+            <label for="initial_crack_length">Initial Crack Length (mm)</label>
+            <input type="number" id="initial_crack_length" name="initial_crack_length" value="0.5" min="0.1" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediction Settings -->
+      <div class="form-group-card">
+        <div class="form-group-header">
+          <i data-lucide="settings-2"></i>
+          <h3>Prediction Settings</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="prediction_years">Prediction Horizon (years)</label>
+            <input type="range" id="prediction_years" name="prediction_years" value="50" min="10" max="100" step="5">
+            <span class="range-value" id="prediction-years-value">50 years</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="btn-run-analysis">
+          <i data-lucide="zap"></i>
+          <span>Run AI Analysis</span>
+          <div class="btn-loader" id="btn-loader"></div>
+        </button>
+        <button type="reset" class="btn btn-secondary">
+          <i data-lucide="rotate-ccw"></i>
+          Reset Form
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results" class="section results-section" style="display: none;">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i data-lucide="bar-chart-3"></i>
+        Analysis Results
+      </h2>
+      <div class="results-actions">
+        <button class="btn btn-secondary btn-sm" id="btn-download-pdf">
+          <i data-lucide="download"></i>
+          Download PDF Report
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-new-analysis">
+          <i data-lucide="plus"></i>
+          New Analysis
+        </button>
+      </div>
+    </div>
+
+    <!-- Risk Score Overview -->
+    <div class="results-overview">
+      <div class="risk-gauge-card glass-card">
+        <h3>Overall Risk Score</h3>
+        <div class="risk-gauge-container">
+          <canvas id="risk-gauge-chart" width="220" height="220"></canvas>
+          <div class="risk-gauge-center">
+            <span class="risk-score-value" id="risk-score-value">0</span>
+            <span class="risk-score-label" id="risk-score-label">LOW</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="summary-cards">
+        <div class="summary-card glass-card" id="summary-crack">
+          <div class="summary-icon crack-icon">
+            <i data-lucide="split"></i>
+          </div>
+          <div class="summary-info">
+            <span class="summary-value" id="summary-crack-value">--</span>
+            <span class="summary-label">Final Crack Length (mm)</span>
+          </div>
+        </div>
+        <div class="summary-card glass-card" id="summary-probability">
+          <div class="summary-icon prob-icon">
+            <i data-lucide="trending-up"></i>
+          </div>
+          <div class="summary-info">
+            <span class="summary-value" id="summary-prob-value">--</span>
+            <span class="summary-label">Current Collapse Probability</span>
+          </div>
+        </div>
+        <div class="summary-card glass-card" id="summary-life">
+          <div class="summary-icon life-icon">
+            <i data-lucide="timer"></i>
+          </div>
+          <div class="summary-info">
+            <span class="summary-value" id="summary-life-value">--</span>
+            <span class="summary-label">Characteristic Life (years)</span>
+          </div>
+        </div>
+        <div class="summary-card glass-card" id="summary-weather">
+          <div class="summary-icon weather-icon">
+            <i data-lucide="cloud-rain"></i>
+          </div>
+          <div class="summary-info">
+            <span class="summary-value" id="summary-weather-value">--</span>
+            <span class="summary-label">Weather Severity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+      <div class="chart-card glass-card">
+        <div class="chart-header">
+          <h3><i data-lucide="trending-up"></i> Crack Growth Timeline</h3>
+          <span class="chart-badge">LSTM Model</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="crack-growth-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card glass-card">
+        <div class="chart-header">
+          <h3><i data-lucide="activity"></i> Collapse Probability Curve</h3>
+          <span class="chart-badge">LSTM Model</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="collapse-probability-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weather Impact & Building Visualization -->
+    <div class="charts-grid">
+      <div class="chart-card glass-card">
+        <div class="chart-header">
+          <h3><i data-lucide="cloud-sun-rain"></i> Weather Impact Breakdown</h3>
+          <span class="chart-badge">Environmental</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="weather-impact-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card glass-card">
+        <div class="chart-header">
+          <h3><i data-lucide="building-2"></i> Structural Risk Visualization</h3>
+          <span class="chart-badge">Real-time</span>
+        </div>
+        <div class="chart-container visualizer-container">
+          <canvas id="building-visualizer" width="500" height="350"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reinforcement Suggestions -->
+    <div class="reinforcement-section">
+      <div class="section-subheader">
+        <h3><i data-lucide="shield-check"></i> Reinforcement Recommendations</h3>
+        <p>Priority-ranked suggestions to strengthen the structure</p>
+      </div>
+      <div class="reinforcement-grid" id="reinforcement-grid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Threshold Warnings -->
+    <div class="thresholds-section glass-card" id="thresholds-section">
+      <h3><i data-lucide="alarm-clock"></i> Critical Timeline Thresholds</h3>
+      <div class="thresholds-grid" id="thresholds-grid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- History Section -->
+  <section id="history" class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i data-lucide="history"></i>
+        Analysis History
+      </h2>
+      <p class="section-description">View and manage your past structural analyses</p>
+    </div>
+
+    <div class="history-container glass-card">
+      <div class="history-empty" id="history-empty">
+        <i data-lucide="inbox"></i>
+        <p>No analyses yet. Run your first analysis to see results here.</p>
+      </div>
+      <table class="history-table" id="history-table" style="display: none;">
+        <thead>
+          <tr>
+            <th>Building</th>
+            <th>Type</th>
+            <th>Material</th>
+            <th>Risk Score</th>
+            <th>Risk Level</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody">
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay" style="display: none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <h3>Running AI Analysis...</h3>
+      <p class="loading-step" id="loading-step">Initializing prediction engine</p>
+      <div class="loading-progress">
+        <div class="loading-progress-bar" id="loading-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Chatbot Widget -->
+  <div class="chatbot-widget" id="chatbot-widget">
+    <!-- Toggle Button -->
+    <button class="chatbot-toggle" id="chatbot-toggle" title="Ask GSREE Assistant">
+      <i data-lucide="message-circle" class="chatbot-icon-open"></i>
+      <i data-lucide="x" class="chatbot-icon-close" style="display:none;"></i>
+      <span class="chatbot-badge" id="chatbot-badge" style="display:none;">1</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chatbot-window" id="chatbot-window" style="display:none;">
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <div class="chatbot-avatar">
+            <i data-lucide="bot"></i>
+          </div>
+          <div>
+            <h4>GSREE Assistant</h4>
+            <span class="chatbot-status"><span class="status-dot-chat"></span> Powered by Gemini AI</span>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button class="chatbot-header-btn" id="chatbot-clear" title="Clear chat">
+            <i data-lucide="trash-2"></i>
+          </button>
+          <button class="chatbot-header-btn" id="chatbot-minimize" title="Minimize">
+            <i data-lucide="minus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="chatbot-messages" id="chatbot-messages">
+        <div class="chat-message bot">
+          <div class="chat-message-avatar"><i data-lucide="bot"></i></div>
+          <div class="chat-message-content">
+            <p>👋 Hi! I'm the <strong>GSREE Assistant</strong>. I can help you with:</p>
+            <ul>
+              <li>Understanding structural readings & risk scores</li>
+              <li>What values to enter for dead load, live load, etc.</li>
+              <li>Explaining Paris' Law, Weibull Distribution & more</li>
+              <li>Building safety & reinforcement advice</li>
+            </ul>
+            <p>Ask me anything!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chatbot-suggestions" id="chatbot-suggestions">
+        <button class="suggestion-chip" data-msg="What is dead load and live load?">Dead & Live Load?</button>
+        <button class="suggestion-chip" data-msg="What seismic zone should I select for Mumbai?">Seismic Zone?</button>
+        <button class="suggestion-chip" data-msg="Explain Paris' Law in simple terms">Paris' Law?</button>
+        <button class="suggestion-chip" data-msg="What does a risk score of 60 mean?">Risk Score?</button>
+      </div>
+
+      <form class="chatbot-input-area" id="chatbot-form">
+        <input type="text" id="chatbot-input" placeholder="Ask about structural analysis..." autocomplete="off">
+        <button type="submit" class="chatbot-send-btn" id="chatbot-send">
+          <i data-lucide="send"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/charts.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "trainedAt": "2026-04-27T09:50:18.937Z",
+  "metrics": {
+    "regressor": {
+      "mse": 152.16168675239757,
+      "mae": 10.07172116595878,
+      "r2": 0.6501966383043256,
+      "trainTime": "81.51"
+    },
+    "classifier": {
+      "accuracy": 0.6283333333333333,
+      "trainTime": "97.75",
+      "confusionMatrix": [
+        [
+          29,
+          23,
+          0
+        ],
+        [
+          0,
+          336,
+          0
+        ],
+        [
+          0,
+          200,
+          12
+        ]
+      ]
+    }
+  },
+  "features": [
+    "floors",
+    "age_years",
+    "material_type",
+    "building_type",
+    "dead_load",
+    "live_load",
+    "seismic_zone",
+    "wind_speed",
+    "climate_zone",
+    "avg_temperature",
+    "avg_humidity",
+    "annual_rainfall",
+    "freeze_thaw_cycles",
+    "initial_crack_length"
+  ]
+}
